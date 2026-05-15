@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SiteW - Create a website for free</title>
+    
+    <!-- Bootstrap 5 CSS (latest stable) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts (subtle improvement) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== GLOBAL RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* header structure */
+        header {
+            display: flex;
+            padding: 15px 25px;
+            width: 85%;
+            margin: 0 auto;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        /* navigation container */
+        .navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: auto;
+            flex: 1;
+        }
+
+        /* Logo style */
+        .logo a {
+            font-size: 35px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .logo a span {
+            font-style: italic;
+            font-size: 28px;
+            color: #6f42e8;
+        }
+
+        /* DESKTOP NAVIGATION MENU - hidden on tablet/mobile */
+        .principal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            list-style: none;
+            gap: 1.8rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .principal li {
+            list-style: none;
+        }
+
+        .principal li span, .price {
+            font-size: 18px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Dropdown styles */
+        .parent {
+            position: relative;
+        }
+
+        .enfant {
+            position: absolute;
+            display: none;
+            top: 100%;
+            width: 140px;
+            left: 0;
+            background: white;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 12px 0;
+            z-index: 100;
+        }
+
+        .parent:hover .enfant {
+            display: block;
+        }
+
+        .enfant ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .enfant ul li {
+            margin-bottom: 8px;
+            padding: 0 12px;
+        }
+
+        .enfant a {
+            text-decoration: none;
+            font-size: 16px;
+            color: black;
+            display: block;
+            padding: 5px 0;
+            transition: 0.2s;
+        }
+
+        .enfant a:hover {
+            background-color: #f0eef7;
+            color: #6f42e8;
+            border-radius: 8px;
+            padding-left: 8px;
+        }
+
+        /* Button group */
+        .button {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .S {
+            text-decoration: none;
+            font-size: 18px;
+            color: #6f42e8;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .S:hover {
+            color: #4a2cb0;
+        }
+
+        .S1 {
+            background-color: #6f42e8;
+            font-size: 18px;
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .S1:hover {
+            background-color: white;
+            color: #6f42e8;
+            border: 2px solid #6f42e8;
+            padding: 10px 30px;
+        }
+
+        /* Language dropdown with flags */
+        .lang-parent {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .lang-parent span {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-parent i {
+            font-size: 13px;
+            transition: transform 0.2s;
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            min-width: 130px;
+            padding: 8px 0;
+            display: none;
+            z-index: 200;
+            margin-top: 10px;
+        }
+
+        .lang-parent:hover .lang-dropdown {
+            display: block;
+        }
+
+        .lang-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            text-decoration: none;
+            color: #1f2937;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .lang-dropdown a:hover {
+            background-color: #f3f4f6;
+            color: #6f42e8;
+        }
+
+        /* HAMBURGER MENU (for tablets & mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            margin-left: 20px;
+            z-index: 1100;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background-color: #1f2937;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        /* Mobile navigation overlay */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 350px;
+            height: 100%;
+            background-color: white;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+            z-index: 1050;
+            transition: left 0.3s ease;
+            padding: 30px 24px;
+            overflow-y: auto;
+        }
+
+        .mobile-nav-overlay.active {
+            left: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .mobile-menu-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 50px;
+        }
+
+        .mobile-menu-list li {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .mobile-menu-list .parent-mobile {
+            font-weight: 600;
+            font-size: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .mobile-submenu {
+            display: none;
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+
+        .mobile-submenu.active {
+            display: block;
+        }
+
+        .mobile-submenu a {
+            text-decoration: none;
+            color: #4b5563;
+            display: block;
+            padding: 8px 0;
+            font-size: 16px;
+        }
+
+        .overlay-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1040;
+            display: none;
+        }
+
+        /* Milieu section */
+        .milieu {
+            width: 90%;
+            margin: 40px auto;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .gauche {
+            border: 5px solid #4ff6e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            gap: 30px;
+            padding: 40px 30px;
+            border-radius: 32px;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        .droite {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .droite img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 40px;
+            object-fit: cover;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 20px;
+            color: #2d3e50;
+            line-height: 1.4;
+        }
+
+        .btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn a {
+            background-color: #6f42e8;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 40px;
+            transition: 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn a:hover {
+            background-color: #5835c4;
+            transform: scale(1.02);
+        }
+
+        .btn div {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .btn strong {
+            font-size: 18px;
+        }
+
+        h1 span {
+            background: linear-gradient(to right, #6f42e8, #b484c4, #f9b093);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .bas {
+            width: 40%;
+            margin: 60px auto 80px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .bas img {
+            max-width: 80px;
+            height: auto;
+        }
+
+        .fin {
+            width: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fin strong {
+            font-size: 30px;
+            color: #694FE4;
+        }
+
+        /* ========== RESPONSIVE RULES (TABLET & MOBILE) ========== */
+        /* Pour tablette (max-width: 1024px) : 
+           - Masquer la div .lang-parent (sélecteur de langue)
+           - Garder visible .S (Sign in) et .S1 (Sign up)
+           - Réorganiser .milieu pour que .droite (image) passe en premier (au-dessus du texte)
+           - Afficher le menu hamburger et masquer la navigation desktop
+        */
+        @media (max-width: 1024px) {
+            header {
+                width: 95%;
+                padding: 12px 20px;
+            }
+            
+            /* Masquer la navigation desktop */
+            .principal {
+                display: none;
+            }
+            
+            /* Afficher le hamburger */
+            .hamburger {
+                display: flex;
+            }
+            
+            .navigation {
+                width: auto;
+            }
+            
+            /* ===== NOUVEAU: Masquer le sélecteur de langue (div .lang-parent) sur tablettes ===== */
+            .button .lang-parent {
+                display: none;
+            }
+            
+            /* Les boutons Sign in et Sign up restent visibles */
+            .button .S {
+                display: inline-block;
+            }
+            
+            .button .S1 {
+                display: inline-block;
+            }
+            
+            /* Ajuster l'espacement */
+            .button {
+                gap: 15px;
+            }
+            
+            .S1 {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+            
+            /* Réorganisation de .milieu : l'image (.droite) passe en premier (order:1), le texte (.gauche) en second (order:2) */
+            .milieu {
+                flex-direction: column;
+            }
+            
+            .droite {
+                order: 1;  /* Image en premier sur tablette */
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .gauche {
+                order: 2;  /* Texte en dessous de l'image */
+                width: 100%;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            
+            /* Assurer que l'image reste fluide et centrée */
+            .droite img {
+                max-width: 85%;
+                margin: 0 auto;
+                display: block;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .bas {
+                width: 80%;
+                margin: 40px auto;
+            }
+        }
+        
+        /* Ajustements pour petits tablettes (max-width: 768px) */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            p {
+                font-size: 18px;
+            }
+            .S1 {
+                padding: 8px 18px;
+                font-size: 14px;
+            }
+            .S {
+                font-size: 16px;
+            }
+            .logo a {
+                font-size: 28px;
+            }
+            .bas {
+                width: 95%;
+                gap: 20px;
+            }
+            .fin strong {
+                font-size: 24px;
+            }
+            .button {
+                gap: 12px;
+            }
+            .droite img {
+                max-width: 95%;
+            }
+        }
+        
+        /* Pour mobiles (max-width: 480px) */
+        @media (max-width: 480px) {
+            .button {
+                gap: 8px;
+            }
+            .S1 {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+            .S {
+                font-size: 14px;
+            }
+            .gauche {
+                border-width: 3px;
+            }
+            .btn a {
+                padding: 12px 28px;
+            }
+            .hamburger span {
+                width: 24px;
+                height: 2.5px;
+            }
+            .droite img {
+                max-width: 100%;
+                border-radius: 28px;
+            }
+        }
+        
+        /* Desktop: affichage normal avec le sélecteur de langue visible */
+        @media (min-width: 1025px) {
+            .button .lang-parent {
+                display: flex; /* visible sur desktop */
+            }
+            /* Ordre classique: texte à gauche, image à droite */
+            .milieu {
+                flex-direction: row;
+            }
+            .gauche {
+                order: 1;
+            }
+            .droite {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navigation">
+        <div class="logo">
+            <a href="#">Site<span>W</span></a>
+        </div>
+        <!-- Desktop Navigation -->
+        <nav>
+            <ul class="principal">
+                <li class="parent">
+                    <span>Solution</span> <i class="fa-solid fa-chevron-down"></i>
+                    <div class="enfant">
+                        <ul>
+                            <li><a href="#">Submenu 1</a></li>
+                            <li><a href="#">Submenu 2</a></li>
+                            <li><a href="#">Submenu 3</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="parent">
+                    <span>Customers</span> <i class="fa-solid fa-chevron-down"></i>
+                    <div class="enfant">
+                        <ul>
+                            <li><a href="#">Submenu 1</a></li>
+                            <li><a href="#">Submenu 2</a></li>
+                            <li><a href="#">Submenu 3</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="#" class="price">Pricing</a></li>
+                <li class="parent">
+                    <span>Company</span> <i class="fa-solid fa-chevron-down"></i>
+                    <div class="enfant">
+                        <ul>
+                            <li><a href="#">Submenu 1</a></li>
+                            <li><a href="#">Submenu 2</a></li>
+                            <li><a href="#">Submenu 3</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="parent">
+                    <span>Resources</span> <i class="fa-solid fa-chevron-down"></i>
+                    <div class="enfant">
+                        <ul>
+                            <li><a href="#">Submenu 1</a></li>
+                            <li><a href="#">Submenu 2</a></li>
+                            <li><a href="#">Submenu 3</a></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="button">
+        <!-- Language selector with flags - sera masqué sur tablette via CSS -->
+        <div class="lang-parent">
+            <span>🇬🇧 En</span> <i class="fa-solid fa-chevron-down"></i>
+            <div class="lang-dropdown">
+                <a href="#">🇫🇷 Français</a>
+                <a href="#">🇩🇪 Deutsch</a>
+                <a href="#">🇪🇸 Español</a>
+            </div>
+        </div>
+        <!-- Sign in et Sign up restent visibles sur toutes les résolutions -->
+        <a href="" class="S">Sign in</a>
+        <a href="" class="S1">Sign up</a>
+        <!-- Hamburger icon (visible tablet/mobile) -->
+        <div class="hamburger" id="hamburgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <div class="mobile-nav-close" id="closeMobileMenu">&times;</div>
+        <ul class="mobile-menu-list" id="mobileMenuList">
+            <li>
+                <div class="parent-mobile" data-target="sol-sub">
+                    Solution <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="mobile-submenu" id="sol-sub">
+                    <a href="#">Submenu 1</a>
+                    <a href="#">Submenu 2</a>
+                    <a href="#">Submenu 3</a>
+                </div>
+            </li>
+            <li>
+                <div class="parent-mobile" data-target="cust-sub">
+                    Customers <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="mobile-submenu" id="cust-sub">
+                    <a href="#">Submenu 1</a>
+                    <a href="#">Submenu 2</a>
+                    <a href="#">Submenu 3</a>
+                </div>
+            </li>
+            <li><a href="#" class="price" style="font-size: 20px; font-weight:600;">Pricing</a></li>
+            <li>
+                <div class="parent-mobile" data-target="comp-sub">
+                    Company <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="mobile-submenu" id="comp-sub">
+                    <a href="#">Submenu 1</a>
+                    <a href="#">Submenu 2</a>
+                    <a href="#">Submenu 3</a>
+                </div>
+            </li>
+            <li>
+                <div class="parent-mobile" data-target="res-sub">
+                    Resources <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="mobile-submenu" id="res-sub">
+                    <a href="#">Submenu 1</a>
+                    <a href="#">Submenu 2</a>
+                    <a href="#">Submenu 3</a>
+                </div>
+            </li>
+            <li><hr></li>
+            <!-- Les options de langue sont également disponibles dans le menu mobile pour les utilisateurs qui en ont besoin -->
+            <li><a href="#" style="font-size: 18px;">🇬🇧 English</a></li>
+            <li><a href="#" style="font-size: 18px;">🇫🇷 Français</a></li>
+            <li><a href="#" style="font-size: 18px;">🇩🇪 Deutsch</a></li>
+            <li><a href="#" style="font-size: 18px;">🇪🇸 Español</a></li>
+        </ul>
+    </div>
+    <div class="overlay-backdrop" id="backdrop"></div>
+</header>
+
+<section class="milieu">
+    <div class="gauche">
+        <h1>
+            Create a <span>website</span> for free
+        </h1>
+        <p>
+            Website creation should always be easy, enjoyable 
+            and very affordable <br>
+            Welcome to SiteW
+        </p>
+        <div class="btn">
+            <a href="#">Get started</a>
+            <div>
+                <strong>Influence</strong>
+                <span>England</span>
+            </div>
+        </div>
+    </div>
+    <div class="droite">
+        <!-- Image responsive: sur tablette elle se place en premier (au-dessus du texte) grâce à order:1 -->
+        <img src="ChatGPT Image 4 mai 2026, 18_40_11.png" alt="Photographer creating website" style="width:100%; border-radius: 32px; box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);" onerror="this.onerror=null; this.src='https://placehold.co/600x500/EEE/6f42e8?text=Creative+Website+Builder';">
+    </div>
+</section>
+
+<div class="bas">
+    <img src="bas.png" alt="rating badge" style="max-width: 90px;" onerror="this.src='https://placehold.co/80x80/6f42e8/white?text=★'">
+    <div class="fin">
+        <strong>Evaluated 4,8/5</strong>
+        <span>by our users based on 915 reviews</span>
+    </div>
+</div>
+
+<!-- Bootstrap JS bundle (optional) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    (function() {
+        // Mobile menu functionality (hamburger)
+        const hamburger = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backdrop = document.getElementById('backdrop');
+        const closeBtn = document.getElementById('closeMobileMenu');
+        
+        // Gestion ouverture/fermeture menu mobile
+        function openMenu() {
+            mobileMenu.classList.add('active');
+            backdrop.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('active');
+            backdrop.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        if (hamburger) {
+            hamburger.addEventListener('click', openMenu);
+        }
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeMenu);
+        }
+        if (backdrop) {
+            backdrop.addEventListener('click', closeMenu);
+        }
+
+        // Mobile submenu toggles (accordion style)
+        const parentItems = document.querySelectorAll('.parent-mobile');
+        parentItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('data-target');
+                if (targetId) {
+                    const sub = document.getElementById(targetId);
+                    if (sub) {
+                        sub.classList.toggle('active');
+                        const icon = this.querySelector('i');
+                        if (icon) {
+                            if (sub.classList.contains('active')) {
+                                icon.style.transform = 'rotate(180deg)';
+                            } else {
+                                icon.style.transform = 'rotate(0deg)';
+                            }
+                        }
+                    }
+                }
+                e.stopPropagation();
+            });
+        });
+
+        // Gestion du redimensionnement pour fermer le menu si nécessaire
+        function adjustLayout() {
+            // Fermer le menu mobile si la largeur dépasse 1024px
+            if (window.innerWidth > 1024) {
+                if (mobileMenu && mobileMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            }
+        }
+        
+        // Optimisation de l'image: lazy loading
+        const rightImage = document.querySelector('.droite img');
+        if (rightImage && !rightImage.getAttribute('loading')) {
+            rightImage.setAttribute('loading', 'lazy');
+        }
+        
+        // Éviter la navigation par défaut pour les démos (liens vides)
+        const allDemoLinks = document.querySelectorAll('a[href="#"], a[href=""]');
+        allDemoLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#' || this.getAttribute('href') === '') {
+                    e.preventDefault();
+                    console.log('Demo link clicked:', this.innerText);
+                }
+            });
+        });
+        
+        // Ajout d'un comportement fluide pour le bouton "Sign in" et "Sign up" (démo)
+        const signInBtn = document.querySelector('.button .S');
+        if (signInBtn) {
+            signInBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Sign in clicked - demo action');
+                alert('Sign in functionality (demo)');
+            });
+        }
+        
+        const signUpBtn = document.querySelector('.button .S1');
+        if (signUpBtn) {
+            signUpBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Sign up clicked - demo action');
+                alert('Sign up functionality (demo)');
+            });
+        }
+        
+        const getStartedBtn = document.querySelector('.btn a');
+        if (getStartedBtn) {
+            getStartedBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Get started clicked');
+                alert('Get started - create your website!');
+            });
+        }
+        
+        window.addEventListener('resize', adjustLayout);
+        adjustLayout();
+    })();
+</script>
+</body>
+</html>
